@@ -1,0 +1,155 @@
+.game-card {
+    background: linear-gradient(135deg, rgba(30, 27, 45, 0.9) 0%, rgba(20, 18, 35, 0.95) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.game-card:hover {
+    border-color: rgba(168, 85, 247, 0.4);
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.15);
+    transform: translateY(-2px);
+}
+
+.game-card.expanded {
+    border-color: rgba(168, 85, 247, 0.5);
+}
+
+.game-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.game-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.game-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #f3f4f6;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: #9ca3af;
+    transition: color 0.2s ease;
+}
+
+.expand-btn:hover {
+    color: #e5e7eb;
+}
+
+.chevron {
+    display: inline-block;
+    font-size: 0.75rem;
+    transition: transform 0.3s ease;
+}
+
+.chevron.up {
+    transform: rotate(180deg);
+}
+
+.game-notes-preview {
+    padding: 0 1.25rem 1rem;
+    margin: 0;
+    color: #6b7280;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.game-card-body {
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-notes,
+.game-downloads {
+    margin-top: 1rem;
+}
+
+.game-notes h4,
+.game-downloads h4 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+}
+
+.game-notes p,
+.game-downloads p {
+    color: #d1d5db;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin: 0;
+    word-break: break-word;
+}
+
+.note-link {
+    color: #a855f7;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.note-link:hover {
+    color: #c084fc;
+    text-decoration: underline;
+}
+
+.downloads-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.no-github {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 0.5rem;
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+    .game-info {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+}
